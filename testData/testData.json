@@ -1,0 +1,24 @@
+[
+  {
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "expectedResult": "success",
+    "products": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light",
+      "sauce-labs-bolt-t-shirt"
+    ]
+  },
+  {
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "expectedResult": "fail",
+    "products": []
+  },
+  {
+    "username": "wrong_user",
+    "password": "wrong_password",
+    "expectedResult": "fail",
+    "products": []
+  }
+]
