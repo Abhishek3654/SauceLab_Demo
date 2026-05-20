@@ -53,11 +53,11 @@ pipeline {
         }
 
         success {
-            echo 'Automation suite passed ✅'
+            echo 'Automation suite passed'
         }
 
         failure {
-            echo 'Automation suite failed ❌'
+            echo 'Automation suite failed'
         }
     }
 }
