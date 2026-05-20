@@ -6,13 +6,14 @@ pipeline {
 
         stage('Checkout Code') {
             steps {
-                git 'https://github.com/Abhishek3654/SauceLab_Demo'
+                git branch: 'main',
+                url: 'https://github.com/Abhishek3654/SauceLab_Demo'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat 'npm ci'
+                bat 'npm install'
             }
         }
 
@@ -27,26 +28,9 @@ pipeline {
                 bat 'npx playwright test'
             }
         }
-
-        stage('Publish Report') {
-            steps {
-                publishHTML([
-                    allowMissing: false,
-                    alwaysLinkToLastBuild: true,
-                    keepAll: true,
-                    reportDir: 'playwright-report',
-                    reportFiles: 'index.html',
-                    reportName: 'Playwright Report'
-                ])
-            }
-        }
     }
 
     post {
-
-        always {
-            archiveArtifacts artifacts: 'playwright-report/**/*'
-        }
 
         success {
             echo 'Automation suite passed'
